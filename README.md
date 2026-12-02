@@ -32,7 +32,7 @@ Lessons are grouped into progressive hardware optimization learning paths:
 
 ```mermaid
 flowchart LR
-    M["1. Memory &amp; Allocators<br/>(MemoryPool, StringViewSso)"] --> D["2. Data Layout &amp; Cache<br/>(VectorVsList, ContiguousObjects, SoaVsAos)"]
+    M["1. Memory &amp; Allocators<br/>(MemoryPool, StringViewSso, CustomAllocator)"] --> D["2. Data Layout &amp; Cache<br/>(VectorVsList, ContiguousObjects, SoaVsAos, SparseSet)"]
     D --> C["3. Dispatch &amp; Control Flow<br/>(StaticDispatch)"]
     C --> P["4. Concurrency &amp; Serialization<br/>(Planned)"]
 ```
@@ -43,6 +43,7 @@ flowchart LR
 |---|---|---|---|
 | Memory Pool | [English](lessons/MemoryPool/Tutorial/en.md) · [Português](lessons/MemoryPool/Tutorial/pt-br.md) | [Results](lessons/MemoryPool/Benchmark.md) | Free-list pools & linear arenas vs `new`/`delete` |
 | String View & SSO | [English](lessons/StringViewSso/Tutorial/en.md) · [Português](lessons/StringViewSso/Tutorial/pt-br.md) | [Results](lessons/StringViewSso/Benchmark.md) | Zero-alloc lookups (`is_transparent`) & string interning |
+| Custom Allocator (`std::pmr`) | [English](lessons/CustomAllocator/Tutorial/en.md) · [Português](lessons/CustomAllocator/Tutorial/pt-br.md) | [Results](lessons/CustomAllocator/Benchmark.md) | `monotonic_buffer_resource` & `unsynchronized_pool_resource` |
 
 ### 2. Data Layout & Cache
 
@@ -51,6 +52,7 @@ flowchart LR
 | Vector vs List | [English](lessons/VectorVsList/Tutorial/en.md) · [Português](lessons/VectorVsList/Tutorial/pt-br.md) | [Results](lessons/VectorVsList/Benchmark.md) | Contiguous traversal & $O(1)$ swap-and-pop removal |
 | Contiguous Objects | [English](lessons/ContiguousObjects/Tutorial/en.md) · [Português](lessons/ContiguousObjects/Tutorial/pt-br.md) | [Results](lessons/ContiguousObjects/Benchmark.md) | `std::vector<T>` values vs scattered `unique_ptr<T>` |
 | SoA vs AoS | [English](lessons/SoaVsAos/Tutorial/en.md) · [Português](lessons/SoaVsAos/Tutorial/pt-br.md) | [Results](lessons/SoaVsAos/Benchmark.md) | Cache-line density, hot/cold splitting & SIMD |
+| Sparse Set | [English](lessons/SparseSet/Tutorial/en.md) · [Português](lessons/SparseSet/Tutorial/pt-br.md) | [Results](lessons/SparseSet/Benchmark.md) | Dense ECS component pools & $O(1)$ swap-and-pop |
 
 ### 3. Dispatch & Control Flow
 
@@ -60,7 +62,9 @@ flowchart LR
 
 ### 4. Concurrency & Serialization
 
-Planned track covering lock-free queues, false sharing, and zero-copy binary serialization.
+| Lesson | Tutorial | Benchmark | Focus |
+|---|---|---|---|
+| Zero-Copy Serialization | [English](lessons/ZeroCopySerialization/Tutorial/en.md) · [Português](lessons/ZeroCopySerialization/Tutorial/pt-br.md) | [Results](lessons/ZeroCopySerialization/Benchmark.md) | `std::span<std::byte>` binary `memcpy` & aligned packet views |
 
 
 ## Getting started
