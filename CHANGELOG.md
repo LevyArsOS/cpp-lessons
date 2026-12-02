@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](https://semver.org).
 
+## [0.3.0](https://github.com/LevyArsOS/cpp-lessons/compare/v0.2.0...v0.3.0) - 2026-12-02
+
+### Added
+- **zero-copy-serialization:** add Stream, SpanBinary, and ZeroCopyPacketView [#12] (262ed0c)
+- **custom-allocator:** add std::pmr frame scratch builders [#8] (530c5da)
+- **sparse-set:** add dense ECS SparseSet<T> container [#7] (4be155a)
+
+### Performance
+- **zero-copy-serialization:** add 20k-entity serialization benchmark [#12] (c0484a2)
+- **sparse-set:** add 100k-entity benchmark runner [#7] (1edd0c9)
+
+### Documentation
+- **zero-copy-serialization:** add Portuguese tutorial and update index [#12] (cb82205)
+- **custom-allocator:** add Portuguese tutorial and update index [#8] (47853d6)
+- **tutorials:** upgrade Mermaid diagrams and clarify systems jargon [#42] (d17d1b4)
+- **sparse-set:** add Portuguese tutorial and update index [#7] (735bed4)
+
 ## [0.2.0](https://github.com/LevyArsOS/cpp-lessons/compare/v0.1.0...v0.2.0) - 2026-11-15
 
 ### Added
