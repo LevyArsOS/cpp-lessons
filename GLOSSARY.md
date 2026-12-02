@@ -23,4 +23,5 @@ exactly; a concept that needs a sentence to explain gets an entry here instead.
 | Inlining | Compiler optimization replacing a function call with the callee body directly at the call site, unlocking constant propagation and SIMD vectorization | Indirect `virtual` call (`call *(%rax)`) |
 | Sparse set | Dual-array ECS container pairing an `EntityId`-indexed `sparse` array with packed `dense_entities` and `dense_data` arrays for $O(1)$ lookup, $O(1)$ swap-and-pop removal, and contiguous iteration | Hash-bucketed `std::unordered_map` |
 | Polymorphic memory resource (`std::pmr`) | C++17 `<memory_resource>` abstraction decoupling container types (`std::pmr::vector`) from their backing `memory_resource*` allocation strategy | Compile-time template allocator (`std::allocator<T>`) |
+| Trivially copyable type | A C++ type (`std::is_trivially_copyable_v<T>`) whose bytes can be safely copied via `std::memcpy` into a `std::span<std::byte>` without invoking constructors or virtual tables | Types owning heap pointers (`std::string`, `std::vector`) |
 

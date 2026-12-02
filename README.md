@@ -62,7 +62,9 @@ flowchart LR
 
 ### 4. Concurrency & Serialization
 
-Planned track covering lock-free queues, false sharing, and zero-copy binary serialization.
+| Lesson | Tutorial | Benchmark | Focus |
+|---|---|---|---|
+| Zero-Copy Serialization | [English](lessons/ZeroCopySerialization/Tutorial/en.md) · [Português](lessons/ZeroCopySerialization/Tutorial/pt-br.md) | [Results](lessons/ZeroCopySerialization/Benchmark.md) | `std::span<std::byte>` binary `memcpy` & aligned packet views |
 
 
 ## Getting started
