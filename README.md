@@ -44,6 +44,7 @@ flowchart LR
 | Memory Pool | [English](lessons/MemoryPool/Tutorial/en.md) · [Português](lessons/MemoryPool/Tutorial/pt-br.md) | [Results](lessons/MemoryPool/Benchmark.md) | Free-list pools & linear arenas vs `new`/`delete` |
 | String View & SSO | [English](lessons/StringViewSso/Tutorial/en.md) · [Português](lessons/StringViewSso/Tutorial/pt-br.md) | [Results](lessons/StringViewSso/Benchmark.md) | Zero-alloc lookups (`is_transparent`) & string interning |
 | Custom Allocator (`std::pmr`) | [English](lessons/CustomAllocator/Tutorial/en.md) · [Português](lessons/CustomAllocator/Tutorial/pt-br.md) | [Results](lessons/CustomAllocator/Benchmark.md) | `monotonic_buffer_resource` & `unsynchronized_pool_resource` |
+| Move Semantics | [English](lessons/MoveSemantics/Tutorial/en.md) · [Português](lessons/MoveSemantics/Tutorial/pt-br.md) | [Results](lessons/MoveSemantics/Benchmark.md) | `noexcept` Rule-of-5 pointer stealing & NRVO |
 
 ### 2. Data Layout & Cache
 
