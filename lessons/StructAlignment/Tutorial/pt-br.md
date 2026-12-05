@@ -28,6 +28,11 @@ Esta lição compara `PaddedEntity` (`120 B`), `CompactEntity` ordenado (`104 B`
 1. **Regras de Alinhamento:** Em `PaddedEntity`, `bool active` (offset 0) seguido de `double x` (offset 8) força **7 bytes de padding**. Repetir isso com `uint8_t team`, `bool dirty` e `int16_t flags` desperdiça 16 bytes em relação a `CompactEntity`.
 2. **Ocupação de Cache Line:** Mesmo ordenado, carregar 64 bytes de metadados frios dentro de `CompactEntity` (`104 B`) faz menos de 1 entidade caber por cache line. Separar `HotEntity` (`24 B`) coloca **2,67 entidades quentes por cache line**, reduzindo 100.000 entidades para `2,29 MB` (cabendo no cache L3!).
 
+| Grupo de Campos | Offset `PaddedEntity` | Offset `CompactEntity` |
+|---|---:|---:|
+| `x`, `y`, `id` (alinhados a 8 B) | Espalhados (`8`, `24`, `40`) | `0`, `8`, `16` |
+| `health`, `flags`, `team`, `tag`, `active`, `dirty` | Intercalados com 16 B de padding | `24..33` (0 padding interno) |
+
 ```mermaid
 flowchart LR
     subgraph Padded["PaddedEntity (120 B = 11.44 MB / 100k)"]

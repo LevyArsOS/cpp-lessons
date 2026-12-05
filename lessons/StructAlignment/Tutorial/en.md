@@ -28,6 +28,11 @@ This lesson compares an interleaved `PaddedEntity` (`120 B`), an alignment-sorte
 1. **Member Alignment Rules:** In `PaddedEntity`, `bool active` (offset 0) is followed by `double x` (offset 8), inserting **7 wasted padding bytes**. Repeating this across `uint8_t team`, `bool dirty`, and `int16_t flags` wastes 16 bytes compared to `CompactEntity`.
 2. **Cache-Line Occupancy:** Even after sorting, embedding 64 bytes of cold metadata inside `CompactEntity` (`104 B`) means fewer than one entity fits per 64-byte cache line. Splitting `HotEntity` (`24 B`) packs **2.67 hot entities per cache line**, fitting 100,000 entities in `2.29 MB` (inside L3 cache!).
 
+| Field Group | `PaddedEntity` Offset | `CompactEntity` Offset |
+|---|---:|---:|
+| `x`, `y`, `id` (8-byte aligned) | Scattered (`8`, `24`, `40`) | `0`, `8`, `16` |
+| `health`, `flags`, `team`, `tag`, `active`, `dirty` | Interleaved with 16 B padding | `24..33` (0 internal padding) |
+
 ```mermaid
 flowchart LR
     subgraph Padded["PaddedEntity (120 B = 11.44 MB / 100k)"]
