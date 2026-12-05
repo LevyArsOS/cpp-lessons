@@ -25,4 +25,5 @@ exactly; a concept that needs a sentence to explain gets an entry here instead.
 | Polymorphic memory resource (`std::pmr`) | C++17 `<memory_resource>` abstraction decoupling container types (`std::pmr::vector`) from their backing `memory_resource*` allocation strategy | Compile-time template allocator (`std::allocator<T>`) |
 | Trivially copyable type | A C++ type (`std::is_trivially_copyable_v<T>`) whose bytes can be safely copied via `std::memcpy` into a `std::span<std::byte>` without invoking constructors or virtual tables | Types owning heap pointers (`std::string`, `std::vector`) |
 | Move semantics (`noexcept`) | Transferring ownership of a heap resource (`std::exchange` on raw pointers) in $O(1)$ time with `noexcept` so `std::vector` growth uses `std::move_if_noexcept` | Deep copy constructor allocating and copying the entire buffer |
+| Structure padding | Invisible alignment bytes inserted by the compiler between struct members or at the tail so every field satisfies `alignof(T)` | Explicit user-reserved byte arrays or `#pragma pack(1)` |
 
