@@ -67,6 +67,7 @@ flowchart LR
 | Lesson | Tutorial | Benchmark | Focus |
 |---|---|---|---|
 | Zero-Copy Serialization | [English](lessons/ZeroCopySerialization/Tutorial/en.md) · [Português](lessons/ZeroCopySerialization/Tutorial/pt-br.md) | [Results](lessons/ZeroCopySerialization/Benchmark.md) | `std::span<std::byte>` binary `memcpy` & aligned packet views |
+| Job System | [English](lessons/JobSystem/Tutorial/en.md) · [Português](lessons/JobSystem/Tutorial/pt-br.md) | [Results](lessons/JobSystem/Benchmark.md) | Persistent worker pool & contiguous chunking vs false sharing |
 
 
 ## Getting started

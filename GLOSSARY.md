@@ -26,4 +26,6 @@ exactly; a concept that needs a sentence to explain gets an entry here instead.
 | Trivially copyable type | A C++ type (`std::is_trivially_copyable_v<T>`) whose bytes can be safely copied via `std::memcpy` into a `std::span<std::byte>` without invoking constructors or virtual tables | Types owning heap pointers (`std::string`, `std::vector`) |
 | Move semantics (`noexcept`) | Transferring ownership of a heap resource (`std::exchange` on raw pointers) in $O(1)$ time with `noexcept` so `std::vector` growth uses `std::move_if_noexcept` | Deep copy constructor allocating and copying the entire buffer |
 | Structure padding | Invisible alignment bytes inserted by the compiler between struct members or at the tail so every field satisfies `alignof(T)` | Explicit user-reserved byte arrays or `#pragma pack(1)` |
+| False sharing | Cache-coherency ping-pong caused when multiple CPU threads write to distinct structs that share the same 64-byte cache line | A logical data race on the same variable |
+| Chunked job system | A persistent worker thread pool where workers atomically claim contiguous index ranges (`chunk_size`) so each core owns private cache lines | Per-element `std::mutex` locking or interleaved striding |
 
