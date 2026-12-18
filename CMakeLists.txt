@@ -7,6 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(ENABLE_SANITIZERS "Enable ASan and UBSan for tests" OFF)
 
+find_package(Threads REQUIRED)
 enable_testing()
 
 file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tests/*_test.cpp")
@@ -14,6 +15,7 @@ foreach(test_src ${TEST_SOURCES})
   get_filename_component(test_name ${test_src} NAME_WE)
   add_executable(${test_name} ${test_src})
   target_include_directories(${test_name} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/lessons")
+  target_link_libraries(${test_name} PRIVATE Threads::Threads)
   if(ENABLE_SANITIZERS)
     target_compile_options(${test_name} PRIVATE -Wall -Wextra -Wpedantic -Werror -O1 -g -UNDEBUG -fsanitize=address,undefined -fno-omit-frame-pointer)
     target_link_options(${test_name} PRIVATE -fsanitize=address,undefined)
@@ -26,6 +28,7 @@ endforeach()
 function(add_lesson_benchmark target source)
   add_executable(${target} ${source})
   target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/lessons")
+  target_link_libraries(${target} PRIVATE Threads::Threads)
   target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror -O2)
 endfunction()
 
