@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](https://semver.org).
 
+## [0.4.0](https://github.com/LevyArsOS/cpp-lessons/compare/v0.3.0...v0.4.0) - 2026-12-19
+
+### Added
+- **spatial-grid:** add Circle2D, VectorCellGrid, and FlatSpatialGrid [#15] (029ec75)
+- **job-system:** add RigidBody and ChunkedJobSystem header [#11] (b5289e3)
+- **struct-alignment:** add PaddedEntity, CompactEntity, and HotEntity [#10] (3b711d7)
+- **move-semantics:** add CopyOnlyChunk and noexcept MovableChunk [#9] (2451b65)
+
+### Documentation
+- **readme:** update learning path diagram for v0.4.0 [#55] (1cab346)
+- **vector-vs-list:** note swap-and-pop index invalidation and C# parallel [#53] (ea3cd7b)
+- **spatial-grid:** add Portuguese tutorial [#15] (94c9f1f)
+- **job-system:** add Portuguese tutorial [#11] (a502f47)
+- **struct-alignment:** add byte-offset table to tutorials [#10] (95a13f2)
+- **move-semantics:** add Portuguese tutorial and update index [#9] (2d3e895)
+
 ## [0.3.0](https://github.com/LevyArsOS/cpp-lessons/compare/v0.2.0...v0.3.0) - 2026-12-02
 
 ### Added

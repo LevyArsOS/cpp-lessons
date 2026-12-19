@@ -32,9 +32,9 @@ Lessons are grouped into progressive hardware optimization learning paths:
 
 ```mermaid
 flowchart LR
-    M["1. Memory &amp; Allocators<br/>(MemoryPool, StringViewSso, CustomAllocator)"] --> D["2. Data Layout &amp; Cache<br/>(VectorVsList, ContiguousObjects, SoaVsAos, SparseSet)"]
+    M["1. Memory &amp; Allocators<br/>(MemoryPool, StringViewSso, CustomAllocator, MoveSemantics)"] --> D["2. Data Layout &amp; Cache<br/>(VectorVsList, ContiguousObjects, SoaVsAos, SparseSet, StructAlignment, SpatialGrid)"]
     D --> C["3. Dispatch &amp; Control Flow<br/>(StaticDispatch)"]
-    C --> P["4. Concurrency &amp; Serialization<br/>(Planned)"]
+    C --> P["4. Concurrency &amp; Serialization<br/>(ZeroCopySerialization, JobSystem)"]
 ```
 
 ### 1. Memory & Allocators
