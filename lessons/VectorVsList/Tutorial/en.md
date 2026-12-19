@@ -112,6 +112,11 @@ Because `entities_` never has holes, `update_all(dt)` streams linearly through m
 
 `std::list` (or an intrusive list) is justified when you already hold an iterator to the element, require strict pointer/iterator stability across insertions and deletions, and rarely iterate the full collection.
 
+### Index Invalidation & C# Parallel
+
+- **Mitigating swap-and-pop index invalidation**: Swapping the last element into a removed slot changes that element's index. When external systems need stable references, pair dense vectors with a **sparse set** or **generational handles** (the pattern used by ECS libraries such as EnTT).
+- **C# equivalent**: `List<T>.RemoveAt` shifts the tail in $O(n)$, and `List<MyClass>` suffers heap pointer chasing. Prefer `List<MyStruct>` or `MyStruct[]` with `CollectionsMarshal.AsSpan` and explicit swap-and-pop for dense cache-friendly iteration.
+
 ---
 
 ## How to Verify and Profile
