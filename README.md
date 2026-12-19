@@ -32,9 +32,9 @@ Lessons are grouped into progressive hardware optimization learning paths:
 
 ```mermaid
 flowchart LR
-    M["1. Memory &amp; Allocators<br/>(MemoryPool, StringViewSso, CustomAllocator)"] --> D["2. Data Layout &amp; Cache<br/>(VectorVsList, ContiguousObjects, SoaVsAos, SparseSet)"]
+    M["1. Memory &amp; Allocators<br/>(MemoryPool, StringViewSso, CustomAllocator, MoveSemantics)"] --> D["2. Data Layout &amp; Cache<br/>(VectorVsList, ContiguousObjects, SoaVsAos, SparseSet, StructAlignment, SpatialGrid)"]
     D --> C["3. Dispatch &amp; Control Flow<br/>(StaticDispatch)"]
-    C --> P["4. Concurrency &amp; Serialization<br/>(Planned)"]
+    C --> P["4. Concurrency &amp; Serialization<br/>(ZeroCopySerialization, JobSystem)"]
 ```
 
 ### 1. Memory & Allocators
@@ -44,6 +44,7 @@ flowchart LR
 | Memory Pool | [English](lessons/MemoryPool/Tutorial/en.md) · [Português](lessons/MemoryPool/Tutorial/pt-br.md) | [Results](lessons/MemoryPool/Benchmark.md) | Free-list pools & linear arenas vs `new`/`delete` |
 | String View & SSO | [English](lessons/StringViewSso/Tutorial/en.md) · [Português](lessons/StringViewSso/Tutorial/pt-br.md) | [Results](lessons/StringViewSso/Benchmark.md) | Zero-alloc lookups (`is_transparent`) & string interning |
 | Custom Allocator (`std::pmr`) | [English](lessons/CustomAllocator/Tutorial/en.md) · [Português](lessons/CustomAllocator/Tutorial/pt-br.md) | [Results](lessons/CustomAllocator/Benchmark.md) | `monotonic_buffer_resource` & `unsynchronized_pool_resource` |
+| Move Semantics | [English](lessons/MoveSemantics/Tutorial/en.md) · [Português](lessons/MoveSemantics/Tutorial/pt-br.md) | [Results](lessons/MoveSemantics/Benchmark.md) | `noexcept` Rule-of-5 pointer stealing & NRVO |
 
 ### 2. Data Layout & Cache
 
@@ -53,6 +54,8 @@ flowchart LR
 | Contiguous Objects | [English](lessons/ContiguousObjects/Tutorial/en.md) · [Português](lessons/ContiguousObjects/Tutorial/pt-br.md) | [Results](lessons/ContiguousObjects/Benchmark.md) | `std::vector<T>` values vs scattered `unique_ptr<T>` |
 | SoA vs AoS | [English](lessons/SoaVsAos/Tutorial/en.md) · [Português](lessons/SoaVsAos/Tutorial/pt-br.md) | [Results](lessons/SoaVsAos/Benchmark.md) | Cache-line density, hot/cold splitting & SIMD |
 | Sparse Set | [English](lessons/SparseSet/Tutorial/en.md) · [Português](lessons/SparseSet/Tutorial/pt-br.md) | [Results](lessons/SparseSet/Benchmark.md) | Dense ECS component pools & $O(1)$ swap-and-pop |
+| Struct Alignment | [English](lessons/StructAlignment/Tutorial/en.md) · [Português](lessons/StructAlignment/Tutorial/pt-br.md) | [Results](lessons/StructAlignment/Benchmark.md) | Member ordering, padding elimination & hot/cold split |
+| Spatial Grid | [English](lessons/SpatialGrid/Tutorial/en.md) · [Português](lessons/SpatialGrid/Tutorial/pt-br.md) | [Results](lessons/SpatialGrid/Benchmark.md) | Prefix-sum flat uniform grid vs `vector<vector<T>>` & brute force |
 
 ### 3. Dispatch & Control Flow
 
@@ -65,6 +68,7 @@ flowchart LR
 | Lesson | Tutorial | Benchmark | Focus |
 |---|---|---|---|
 | Zero-Copy Serialization | [English](lessons/ZeroCopySerialization/Tutorial/en.md) · [Português](lessons/ZeroCopySerialization/Tutorial/pt-br.md) | [Results](lessons/ZeroCopySerialization/Benchmark.md) | `std::span<std::byte>` binary `memcpy` & aligned packet views |
+| Job System | [English](lessons/JobSystem/Tutorial/en.md) · [Português](lessons/JobSystem/Tutorial/pt-br.md) | [Results](lessons/JobSystem/Benchmark.md) | Persistent worker pool & contiguous chunking vs false sharing |
 
 
 ## Getting started

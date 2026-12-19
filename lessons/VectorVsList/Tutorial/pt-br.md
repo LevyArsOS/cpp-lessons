@@ -112,6 +112,11 @@ Como `entities_` nunca fica com lacunas, `update_all(dt)` percorre a memória li
 
 `std::list` (ou uma lista intrusiva) se justifica quando você já tem o iterador do elemento em mãos, precisa de estabilidade estrita de ponteiros/iteradores durante inserções e remoções e raramente itera a coleção inteira.
 
+### Invalidação de Índices e Paralelo com C#
+
+- **Mitigando a invalidação no swap-and-pop**: Trocar o último elemento para o slot removido altera o índice dele. Quando sistemas externos precisam de referências estáveis, combine vetores densos com um **sparse set** ou **generational handles** (padrão usado em bibliotecas ECS como EnTT).
+- **Equivalente em C#**: `List<T>.RemoveAt` desloca o restante do array em $O(n)$, e `List<MyClass>` sofre com pointer chasing no heap. Prefira `List<MyStruct>` ou `MyStruct[]` com `CollectionsMarshal.AsSpan` e swap-and-pop explícito para manter localidade de cache.
+
 ---
 
 ## Como Verificar e Fazer Profiling
