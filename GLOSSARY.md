@@ -28,4 +28,5 @@ exactly; a concept that needs a sentence to explain gets an entry here instead.
 | Structure padding | Invisible alignment bytes inserted by the compiler between struct members or at the tail so every field satisfies `alignof(T)` | Explicit user-reserved byte arrays or `#pragma pack(1)` |
 | False sharing | Cache-coherency ping-pong caused when multiple CPU threads write to distinct structs that share the same 64-byte cache line | A logical data race on the same variable |
 | Chunked job system | A persistent worker thread pool where workers atomically claim contiguous index ranges (`chunk_size`) so each core owns private cache lines | Per-element `std::mutex` locking or interleaved striding |
+| Flat spatial grid | Pre-allocated uniform 2D grid using counting-sort `cell_counts_`, prefix-sum `cell_offsets_`, and a single contiguous `sorted_entities_` buffer with zero per-frame heap allocations | `std::vector<std::vector<uint32_t>>` per-cell heap allocations |
 
