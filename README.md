@@ -56,6 +56,7 @@ flowchart LR
 | Sparse Set | [English](lessons/SparseSet/Tutorial/en.md) · [Português](lessons/SparseSet/Tutorial/pt-br.md) | [Results](lessons/SparseSet/Benchmark.md) | Dense ECS component pools & $O(1)$ swap-and-pop |
 | Struct Alignment | [English](lessons/StructAlignment/Tutorial/en.md) · [Português](lessons/StructAlignment/Tutorial/pt-br.md) | [Results](lessons/StructAlignment/Benchmark.md) | Member ordering, padding elimination & hot/cold split |
 | Spatial Grid | [English](lessons/SpatialGrid/Tutorial/en.md) · [Português](lessons/SpatialGrid/Tutorial/pt-br.md) | [Results](lessons/SpatialGrid/Benchmark.md) | Prefix-sum flat uniform grid vs `vector<vector<T>>` & brute force |
+| Intrusive List | [English](lessons/IntrusiveList/Tutorial/en.md) · [Português](lessons/IntrusiveList/Tutorial/pt-br.md) | [Results](lessons/IntrusiveList/Benchmark.md) | Contiguous arena intrusive list & free-list vs `std::list` / `vector::erase` |
 
 ### 3. Dispatch & Control Flow
 
