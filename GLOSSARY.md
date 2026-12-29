@@ -31,4 +31,5 @@ exactly; a concept that needs a sentence to explain gets an entry here instead.
 | Flat spatial grid | Pre-allocated uniform 2D grid using counting-sort `cell_counts_`, prefix-sum `cell_offsets_`, and a single contiguous `sorted_entities_` buffer with zero per-frame heap allocations | `std::vector<std::vector<uint32_t>>` per-cell heap allocations |
 | Intrusive arena list | Doubly linked list embedding 32-bit `prev`/`next` indices inside a pre-allocated contiguous `std::vector<Node>` arena with an $O(1)$ recycled free-list | `std::list<T>` external heap nodes or $O(n)$ `std::vector::erase` shifts |
 | SIMD broadcast (splat) | Replicating a scalar matrix coefficient into every lane of a vector register (`_mm_set1_ps` / `_mm256_set1_ps`) before entering a vertical SoA batch loop | Horizontal AoS dot products requiring cross-lane shuffles |
+| Cache-line padding (`alignas(64)`) | Aligning and sizing per-thread mutable structs to a full 64-byte cache line so distinct cores never invalidate each other's L1 lines | Logical mutex synchronization |
 
