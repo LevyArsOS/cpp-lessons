@@ -71,6 +71,7 @@ flowchart LR
 |---|---|---|---|
 | Zero-Copy Serialization | [English](lessons/ZeroCopySerialization/Tutorial/en.md) · [Português](lessons/ZeroCopySerialization/Tutorial/pt-br.md) | [Results](lessons/ZeroCopySerialization/Benchmark.md) | `std::span<std::byte>` binary `memcpy` & aligned packet views |
 | Job System | [English](lessons/JobSystem/Tutorial/en.md) · [Português](lessons/JobSystem/Tutorial/pt-br.md) | [Results](lessons/JobSystem/Benchmark.md) | Persistent worker pool & contiguous chunking vs false sharing |
+| False Sharing | [English](lessons/FalseSharing/Tutorial/en.md) · [Português](lessons/FalseSharing/Tutorial/pt-br.md) | [Results](lessons/FalseSharing/Benchmark.md) | `alignas(64)` cache-line padding & local accumulators (91x speedup) |
 
 
 ## Getting started
